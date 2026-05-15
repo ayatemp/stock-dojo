@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stock Dojo
 
-## Getting Started
+100万円の仮想資金で、株を買う前の「理由」を鍛えるペーパートレードWebアプリです。
 
-First, run the development server:
+## Features
+
+- Stooqから日本株/米国株の現在値を取得
+- USD/JPYを使って米国株も円建てで仮想売買
+- 買う理由、リスク、撤退条件、期間、株数を入力
+- 投資仮説を100点満点で採点
+- 保有銘柄、評価額、損益、売買履歴をlocalStorageに保存
+- 米国株はSEC company factsから主要指標を取得
+- OpenAI APIキーがある場合は相談コーチをAPI応答に切り替え
+- APIキーがない場合もローカルのルールベースコーチで動作
+
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Optional:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+OPENAI_API_KEY=sk-...
+OPENAI_MODEL=gpt-4.1-mini
+SEC_USER_AGENT="stock-dojo your-email@example.com"
+```
 
-## Learn More
+## Data Sources
 
-To learn more about Next.js, take a look at the following resources:
+- Quotes: Stooq CSV quote endpoint
+- US fundamentals: SEC EDGAR APIs
+- Coach: OpenAI Responses API when `OPENAI_API_KEY` is set
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Disclaimer
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This app is for education and paper trading only. It does not provide financial advice, brokerage execution, or personalized buy/sell recommendations.
