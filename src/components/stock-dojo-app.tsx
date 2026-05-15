@@ -456,7 +456,7 @@ export function StockDojoApp() {
   return (
     <main className="min-h-screen bg-[#f7f8f4] text-[#161815]">
       <div className="border-b border-[#d9dfd1] bg-[#fbfcf8]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6 lg:px-8">
+        <div className="flex w-full flex-col gap-4 px-4 py-5 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4a6f47]">
@@ -514,7 +514,7 @@ export function StockDojoApp() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-7xl gap-4 px-4 py-4 sm:px-6 lg:grid-cols-[1fr_390px] lg:px-8">
+      <div className="grid w-full gap-4 px-4 py-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(360px,420px)] lg:px-8">
         <section className="grid gap-4">
           <Panel>
             <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
